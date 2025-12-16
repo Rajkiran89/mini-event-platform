@@ -1,0 +1,12 @@
+# Dependencies (We don't upload these because they are huge)
+node_modules/
+
+# Environment Variables (NEVER upload your passwords!)
+.env
+
+# Build outputs
+dist/
+build/
+
+# Logs
+npm-debug.log
