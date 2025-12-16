@@ -12,7 +12,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/events");
+        const res = await axios.get("https://mini-event-backend.onrender.com/api/events");
         setEvents(res.data);
       } catch (err) {
         console.error("Error fetching events:", err);
@@ -27,7 +27,7 @@ const Dashboard = () => {
   // Handle RSVP
   const handleRSVP = async (eventId) => {
     try {
-        await axios.put(`http://localhost:5000/api/events/${eventId}/rsvp`);
+        await axios.put(`https://mini-event-backend.onrender.com/api/events/${eventId}/rsvp`);
         alert("RSVP Successful!");
         window.location.reload(); // Refresh to show updated count and status
     } catch (err) {
@@ -39,7 +39,7 @@ const Dashboard = () => {
   const handleDelete = async (eventId) => {
     if (window.confirm("Are you sure you want to delete this event?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/events/${eventId}`);
+        await axios.delete(`https://mini-event-backend.onrender.com/api/events/${eventId}`);
         alert("Event Deleted");
         // Remove the event from the screen immediately
         setEvents(events.filter(event => event._id !== eventId)); 

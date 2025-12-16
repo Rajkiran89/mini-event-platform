@@ -33,7 +33,7 @@ const CreateEvent = () => {
     }
 
     try {
-      await axios.post("http://localhost:5000/api/events", data, {
+      await axios.post("https://mini-event-backend.onrender.com/api/events", data, {
         headers: {
           "Content-Type": "multipart/form-data", // Important for files
           "x-auth-token": token,
